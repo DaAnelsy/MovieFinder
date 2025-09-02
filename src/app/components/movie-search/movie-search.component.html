@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h2 class="mb-0 text-center">
+            <i class="fas fa-film me-2"></i>
+            Buscador de Películas
+          </h2>
+        </div>
+        <div class="card-body">
+          <div class="input-group mb-3">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="Buscar películas..."
+              [(ngModel)]="searchTerm"
+              (keyup.enter)="onSearch()"
+            >
+            <button
+              class="btn btn-primary btn-lg"
+              type="button"
+              (click)="onSearch()"
+              [disabled]="loading"
+            >
+              <i class="fas fa-search" *ngIf="!loading"></i>
+              <i class="fas fa-spinner fa-spin" *ngIf="loading"></i>
+              {{ loading ? 'Buscando...' : 'Buscar' }}
+            </button>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3" *ngIf="movies.length > 0">
+            <small class="text-muted">{{ totalResults }} resultados encontrados</small>
+            <button class="btn btn-outline-secondary btn-sm" (click)="toggleViewMode()">
+              <i class="fas fa-th" *ngIf="viewMode === 'carousel'"></i>
+              <i class="fas fa-list" *ngIf="viewMode === 'grid'"></i>
+              {{ viewMode === 'grid' ? 'Vista Carrusel' : 'Vista Grid' }}
+            </button>
+          </div>
+
+          <div class="alert alert-danger" *ngIf="error">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid View -->
+  <div class="row mt-4" *ngIf="viewMode === 'grid' && movies.length > 0">
+    <div class="col-md-4 col-lg-3 mb-4" *ngFor="let movie of movies">
+      <app-movie-card [movie]="movie"></app-movie-card>
+    </div>
+  </div>
+
+  <!-- Carousel View -->
+  <div class="carousel-container mt-4" *ngIf="viewMode === 'carousel' && movies.length > 0">
+    <div class="carousel-wrapper">
+      <div class="carousel-track">
+        <div class="carousel-item" *ngFor="let movie of movies">
+          <app-movie-card [movie]="movie"></app-movie-card>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load More Button -->
+  <div class="text-center mt-4" *ngIf="movies.length > 0 && currentPage * 10 < totalResults">
+    <button class="btn btn-outline-primary" (click)="loadMore()">
+      <i class="fas fa-plus me-2"></i>Cargar más películas
+    </button>
+  </div>
+</div>

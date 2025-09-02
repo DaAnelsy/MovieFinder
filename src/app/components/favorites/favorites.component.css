@@ -1,0 +1,27 @@
+/* Botón de limpiar favoritos */
+.btn-outline-danger {
+  border: 2px solid #DC3545 !important;
+  color: #DC3545 !important;
+  background: transparent !important;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+  background: #DC3545 !important;
+  color: white !important;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Estado vacío */
+.empty-state i {
+  color: rgba(255, 184, 0, 0.3) !important;
+}
+
+.empty-state h4 {
+  color: var(--text-secondary) !important;
+}
+
+.empty-state p {
+  color: var(--text-secondary) !important;
+}

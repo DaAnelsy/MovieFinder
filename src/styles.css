@@ -1,1 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
+/* Variables globales */
+:root {
+  --primary-gold: #FFB800;
+  --dark-bg: #262632;
+  --darker-bg: #000000;
+  --card-bg: #1A1A2E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B3B8;
+  --hover-glow: 0 0 20px rgba(255, 184, 0, 0.3);
+}
+
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Efecto del cursor */
+.cursor-trail {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--primary-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 9999;
+  animation: fadeOut 0.8s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--card-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-gold);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFA000;
+}
+
+/* Bootstrap overrides para tema oscuro */
+.card {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(255, 184, 0, 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+.form-control {
+  background: var(--card-bg) !important;
+  border: 2px solid rgba(255, 184, 0, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+.form-control:focus {
+  background: var(--card-bg) !important;
+  border-color: var(--primary-gold) !important;
+  box-shadow: var(--hover-glow) !important;
+  color: var(--text-primary) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+.text-muted {
+  color: var(--text-secondary) !important;
+}
+
+.bg-dark {
+  background: var(--darker-bg) !important;
+}
+
+.alert-danger {
+  background: rgba(220, 53, 69, 0.1) !important;
+  border: 1px solid rgba(220, 53, 69, 0.3) !important;
+  color: #ff6b6b !important;
+}
